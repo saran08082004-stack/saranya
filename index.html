@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NP Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8, #d9e6f2);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR MENU ===== */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #0d47a1, #1565c0);
+            color: white;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border-top-right-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar a:hover {
+            background-color: #1976d2;
+            transform: translateX(5px);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        /* ===== IFRAME STYLE ===== */
+        iframe {
+            width: 100%;
+            height: 80vh;
+            border: none;
+            border-radius: 15px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+                border-radius: 0;
+                box-shadow: none;
+                padding: 10px 5px;
+            }
+
+            .sidebar a {
+                margin: 0 5px;
+                white-space: nowrap;
+            }
+
+            .main-content {
+                margin: 15px 0;
+                padding: 20px;
+            }
+
+            iframe {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR MENU -->
+    <div class="sidebar">
+        <h2>NP Hospital Menu</h2>
+        <a href="home.html" target="contentFrame">Home</a>
+        <a href="about.html" target="contentFrame">About Hospital</a>
+        <a href="departments.html" target="contentFrame">Departments</a>
+        <a href="doctors.html" target="contentFrame">Doctors</a>
+        <a href="services.html" target="contentFrame">Services</a>
+        <a href="contact.html" target="contentFrame">Contact</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <iframe src="home.html" name="contentFrame"></iframe>
+    </div>
+
+</div>
+
+</body>
+</html>
